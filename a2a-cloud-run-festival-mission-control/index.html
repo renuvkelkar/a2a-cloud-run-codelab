@@ -1,0 +1,113 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Festival Mission Control: ADK Agents over A2A on Cloud Run</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="a2a-cloud-run-festival-mission-control"
+                  title="Festival Mission Control: ADK Agents over A2A on Cloud Run"
+                  environment="web"
+                  feedback-link="">
+    
+      <google-codelab-step label="Overview" duration="0">
+        <p>In this codelab, you deploy five Google ADK agents as independent A2A services on Cloud Run.</p>
+<p>You will build:</p>
+<ul>
+<li>Vibe Scout</li>
+<li>Logistics Pilot</li>
+<li>Budget Oracle</li>
+<li>Sponsor Matchmaker</li>
+<li>Risk &amp; Accessibility Sentinel</li>
+<li>Mission Control client</li>
+</ul>
+<p>Mission Control discovers the remote agents through A2A Agent Cards and sends each agent a task over A2A.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Architecture" duration="0">
+        <p>Mission Control client ↓ A2A Agent Card discovery ↓ A2A message/send Cloud Run services ├── a2a-vibe-scout ├── a2a-logistics-pilot ├── a2a-budget-oracle ├── a2a-sponsor-matchmaker └── a2a-risk-accessibility</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Prerequisites" duration="0">
+        <p>export PROJECT_ID=&#34;YOUR_PROJECT_ID&#34; export REGION=&#34;us-central1&#34;</p>
+<p>gcloud config set project &#34;$PROJECT_ID&#34;</p>
+<p>gcloud auth login gcloud auth application-default login</p>
+<p>gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com aiplatform.googleapis.com</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Deploy all A2A agents" duration="0">
+        <p>./deploy_agents.sh</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Update A2A Agent Card host URLs" duration="0">
+        <p>./update_agent_hosts.sh</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Print service URLs" duration="0">
+        <p>./print_urls.sh</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Export service URLs" duration="0">
+        <p>export VIBE_SCOUT_URL=&#34;PASTE_VIBE_SCOUT_URL&#34; export LOGISTICS_PILOT_URL=&#34;PASTE_LOGISTICS_PILOT_URL&#34; export BUDGET_ORACLE_URL=&#34;PASTE_BUDGET_ORACLE_URL&#34; export SPONSOR_MATCHMAKER_URL=&#34;PASTE_SPONSOR_MATCHMAKER_URL&#34; export RISK_ACCESSIBILITY_URL=&#34;PASTE_RISK_ACCESSIBILITY_URL&#34;</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Run Mission Control locally" duration="0">
+        <p>pip install -r requirements.txt python mission_control/main.py</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Test an Agent Card" duration="0">
+        <p>curl &#34;$VIBE_SCOUT_URL/.well-known/agent.json&#34;</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Clean up" duration="0">
+        <p>gcloud run services delete a2a-vibe-scout –region &#34;$REGION&#34; gcloud run services delete a2a-logistics-pilot –region &#34;$REGION&#34; gcloud run services delete a2a-budget-oracle –region &#34;$REGION&#34; gcloud run services delete a2a-sponsor-matchmaker –region &#34;$REGION&#34; gcloud run services delete a2a-risk-accessibility –region &#34;$REGION&#34;</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>

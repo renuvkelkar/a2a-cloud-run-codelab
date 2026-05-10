@@ -1,0 +1,32 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-05-10T22:50:18+01:00",
+  "id": "a2a-cloud-run-festival-mission-control",
+  "duration": 0,
+  "title": "Festival Mission Control: ADK Agents over A2A on Cloud Run",
+  "authors": "Renu Kelkar",
+  "summary": "Deploy ADK agents as A2A services on Cloud Run and orchestrate them from Mission Control.",
+  "source": "docs/codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "ai",
+    "agents",
+    "adk",
+    "a2a",
+    "cloudrun"
+  ],
+  "tags": [
+    "a2a",
+    "adk",
+    "agents",
+    "cloud-run",
+    "python"
+  ],
+  "url": "a2a-cloud-run-festival-mission-control"
+}
