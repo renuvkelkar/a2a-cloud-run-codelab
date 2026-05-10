@@ -1,0 +1,5 @@
+google-adk[a2a]
+a2a-sdk
+uvicorn
+httpx
+rich
